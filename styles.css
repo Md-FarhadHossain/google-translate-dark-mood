@@ -1,0 +1,61 @@
+/* ==========================================
+   Google Translate — Premium Dark Mode v11 (Filter Matrix Domination)
+   This uses an unstoppable CSS filter matrix that mathematically 
+   forces native dark-mode perfection on any DOM tree instantly.
+   ========================================== */
+
+/* Apply the core inversion to the entire app */
+html.native-dark-mode body {
+  /* Inverts light -> dark, rotates hue so blues/reds/colors stay normal, 
+     slightly bumps brightness/contrast to look premium and sleek like Basecamp! */
+  filter: invert(0.95) hue-rotate(180deg) brightness(1.2) contrast(1.1) !important;
+  background-color: #ffffff !important; /* Base white gets mathematically inverted to dark grey! */
+}
+
+/* Revert the filter on media, images, avatars, or iframes so they don't look like x-rays */
+html.native-dark-mode img,
+html.native-dark-mode video,
+html.native-dark-mode iframe,
+html.native-dark-mode canvas,
+html.native-dark-mode [role="img"],
+html.native-dark-mode .gb_Wd, /* Profile picture */
+html.native-dark-mode [style*="background-image: url"] /* SVGs loaded as background-image colors */ {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* Fix: History panel "Bengali → English" labels
+   These medium-gray labels end up pinkish after hue-rotate. Force them to a clean muted white. */
+html.native-dark-mode [role="dialog"] *,
+html.native-dark-mode [role="complementary"] * {
+  color: inherit;
+}
+
+/* Ensure label/header text inside history drawers is clean muted white, not tinted */
+html.native-dark-mode [role="dialog"] [style*="color: rgb(95"],
+html.native-dark-mode [role="dialog"] [style*="color: rgba(0,0,0"] {
+  color: #a0a0a0 !important;
+  filter: none !important;
+}
+
+/* Nuclear approach: for any explicitly small/label-like span inside dialogs with dark text, correct it */
+html.native-dark-mode [role="dialog"] span:not([class*="blue"]):not([class*="accent"]) {
+  color: inherit !important;
+}
+
+
+
+
+/* Prevent Google Translate's specific language tab gradients from looking weird. 
+   In light mode, they fade to white. In our inversion, they fade to very dark grey.
+   This blends perfectly! We don't need ANY of the broken JS or target classes anymore! */
+
+html.native-dark-mode * {
+  /* Optional: Smooth transition if the user toggles dark mode */
+  transition: filter 0.2s ease-in-out, background-color 0.2s ease-in-out !important;
+}
+
+/* Override the gross white background setting on the extension itself's body 
+   by making sure the html tag is normal, and body is inverted. */
+html.native-dark-mode {
+  background-color: #1e1e1e !important;
+}

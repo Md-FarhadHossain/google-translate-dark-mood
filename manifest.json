@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Native Dark for Google Translate",
+  "version": "1.0.0",
+  "description": "An aesthetically pleasing, native-feeling dark mode for Google Translate with crafted UI/UX.",
+  "action": {
+    "default_title": "Native Dark Settings"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://translate.google.com/*"
+      ],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
